@@ -161,9 +161,12 @@ class TopUpIntegrationTest extends BookingApiTestSupport {
         Customer c = customer();
         Map<String, Object> top = createTopUp(c, 100).getBody();
         String e = evt();
-        assertThat(pay(top, e).getStatusCode().value()).isEqualTo(200);
+        ResponseEntity<String> paid = pay(top, e);
+        assertThat(paid.getStatusCode().value()).isEqualTo(200);
+        assertThat(paid.getBody()).isEqualTo("{\"success\":true}");
         Map<?, ?> g = get(client(), "/api/wallet/top-ups/" + top.get("id"), c.token()).getBody();
         assertThat(g.get("status")).isEqualTo("PAID");
+        assertThat(g.get("provider")).isEqualTo("FAKE");
         assertThat(Instant.parse((String) g.get("paidAt"))).isEqualTo(now);
         assertThat(balance(c.userId())).isEqualTo(100).isEqualTo(ledgerSum(c.userId()));
         assertThat(jdbc.queryForObject("SELECT count(*) FROM sporthub.coin_ledger_entries WHERE top_up_id = ?::uuid "

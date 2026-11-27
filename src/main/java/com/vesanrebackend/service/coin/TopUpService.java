@@ -127,7 +127,7 @@ public class TopUpService {
         String url = gateways.stream().filter(g -> g.code().equals(t.getProviderCode())).findFirst()
                 .map(g -> g.paymentUrl(t)).orElse(null);
         return new TopUpView(t.getId(), t.getTransferCode(), t.getCoinAmount(), t.getAmountVnd().setScale(0),
-                t.getStatus().name(), t.getExpiresAt(), t.getPaidAt(), url);
+                t.getStatus().name(), t.getExpiresAt(), t.getPaidAt(), url, t.getProviderCode());
     }
 
     private String newTransferCode() {
