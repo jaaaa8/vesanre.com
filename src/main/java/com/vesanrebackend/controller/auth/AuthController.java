@@ -6,9 +6,12 @@ import com.vesanrebackend.dto.auth.RegisterRequest;
 import com.vesanrebackend.dto.auth.UserProfileResponse;
 import com.vesanrebackend.service.auth.AuthService;
 import com.vesanrebackend.security.JwtService;
+import com.vesanrebackend.security.RevokedTokens;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,10 +22,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     private final AuthService authService;
     private final JwtService jwtService;
+    private final RevokedTokens revokedTokens;
 
-    public AuthController(AuthService authService, JwtService jwtService) {
+    public AuthController(AuthService authService, JwtService jwtService, RevokedTokens revokedTokens) {
         this.authService = authService;
         this.jwtService = jwtService;
+        this.revokedTokens = revokedTokens;
     }
 
     @PostMapping("/register")
@@ -35,9 +40,10 @@ public class AuthController {
         return jwtService.issue(authService.login(request));
     }
 
-    // Logout is client-side: JWT is stateless, so the token simply expires after its TTL.
+    // Revokes only the presented token: the user's other devices stay logged in.
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout() {
+    public ResponseEntity<Void> logout(@AuthenticationPrincipal Jwt jwt) {
+        revokedTokens.revoke(jwt);
         return ResponseEntity.noContent().build();
     }
 }

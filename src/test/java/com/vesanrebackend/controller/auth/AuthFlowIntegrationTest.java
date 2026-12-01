@@ -71,6 +71,14 @@ class AuthFlowIntegrationTest extends AdminApiTestSupport {
         assertThat(get(client, "/api/profile/me", null).getStatusCode().value()).isEqualTo(401);
         assertThat(get(client, "/api/profile/provider", token).getStatusCode().value()).isEqualTo(403);
         assertThat(get(client, "/api/profile/admin", token).getStatusCode().value()).isEqualTo(403);
+
+        // Logout revokes only this token, immediately; another session of the same user keeps working.
+        String other = (String) post(client, "/api/auth/login", Map.of("email", email, "password", "correct-password1"))
+                .getBody().get("accessToken");
+        assertThat(post(client, "/api/auth/logout", Map.of(), token).getStatusCode().value()).isEqualTo(204);
+        assertThat(get(client, "/api/profile/me", token).getStatusCode().value()).isEqualTo(401);
+        assertThat(post(client, "/api/auth/logout", Map.of(), token).getStatusCode().value()).isEqualTo(401);
+        assertThat(get(client, "/api/profile/me", other).getStatusCode().value()).isEqualTo(200);
     }
 
     // API: POST /api/profile/provider-application, POST /api/auth/login, GET /api/profile/provider

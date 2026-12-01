@@ -2,6 +2,7 @@ package com.vesanrebackend.security;
 
 import com.vesanrebackend.dto.auth.UserProfileResponse;
 import org.junit.jupiter.api.Test;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 
@@ -35,7 +36,7 @@ class JwtServiceTest {
     @Test
     void issuedTokenIsAcceptedByDecoderWithSubjectRolesAndTtl() {
         JwtService service = new JwtService(config.jwtEncoder(key), Clock.systemUTC(), "sporthub", 900);
-        JwtDecoder decoder = config.jwtDecoder(key, "sporthub");
+        JwtDecoder decoder = config.jwtDecoder(key, "sporthub", jwt -> OAuth2TokenValidatorResult.success());
         UUID id = UUID.randomUUID();
 
         var response = service.issue(new UserProfileResponse(id, "member@example.com", "Member", null,
@@ -47,6 +48,7 @@ class JwtServiceTest {
         assertThat(jwt.getSubject()).isEqualTo(id.toString());
         assertThat(jwt.getClaimAsString("iss")).isEqualTo("sporthub");
         assertThat(jwt.getClaimAsStringList("roles")).containsExactly("CUSTOMER");
+        assertThat(jwt.getId()).isNotBlank();
         assertThat(jwt.getExpiresAt()).isEqualTo(jwt.getIssuedAt().plusSeconds(900));
     }
 }
