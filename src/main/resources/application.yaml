@@ -39,7 +39,7 @@ app:
     jwt:
       secret: ${SPORTHUB_JWT_SECRET}
       issuer: ${SPORTHUB_JWT_ISSUER:sporthub}
-      access-token-ttl-seconds: ${SPORTHUB_JWT_ACCESS_TOKEN_TTL_SECONDS:900}
+      access-token-ttl-seconds: ${SPORTHUB_JWT_ACCESS_TOKEN_TTL_SECONDS:3600}
   mail:
     # SMTP is enabled only via SPRING_MAIL_HOST/PORT/USERNAME/PASSWORD env vars; without them mails are only logged.
     from: ${SPORTHUB_MAIL_FROM:no-reply@vesanre.local}
