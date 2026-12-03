@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/payment/webhooks")
 public class PaymentWebhookController {
@@ -19,11 +21,11 @@ public class PaymentWebhookController {
         this.topUps = topUps;
     }
 
-    // Raw body: the signature covers the exact bytes.
+    // Raw body: the signature covers the exact bytes. SePay counts a delivery as done only on {"success": true}.
     @PostMapping("/{provider}")
-    public ResponseEntity<Void> receive(@PathVariable String provider, @RequestBody byte[] body,
-                                        @RequestHeader HttpHeaders headers) {
+    public ResponseEntity<Map<String, Boolean>> receive(@PathVariable String provider, @RequestBody byte[] body,
+                                                        @RequestHeader HttpHeaders headers) {
         topUps.receive(provider, body, headers);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.ok(Map.of("success", true));
     }
 }

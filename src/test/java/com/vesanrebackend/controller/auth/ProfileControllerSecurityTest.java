@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.web.servlet.MockMvc;
+import com.vesanrebackend.security.RevokedTokens;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.util.Set;
@@ -34,6 +35,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "app.cors.allowed-origin=http://localhost:5173"})
 @Import({SecurityConfig.class, CorsConfig.class})
 class ProfileControllerSecurityTest {
+    @MockitoBean
+    private RevokedTokens revokedTokens;
+
     @Autowired
     private MockMvc mvc;
 

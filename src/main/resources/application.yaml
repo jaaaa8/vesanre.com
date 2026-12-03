@@ -39,7 +39,7 @@ app:
     jwt:
       secret: ${SPORTHUB_JWT_SECRET}
       issuer: ${SPORTHUB_JWT_ISSUER:sporthub}
-      access-token-ttl-seconds: ${SPORTHUB_JWT_ACCESS_TOKEN_TTL_SECONDS:900}
+      access-token-ttl-seconds: ${SPORTHUB_JWT_ACCESS_TOKEN_TTL_SECONDS:3600}
   mail:
     # SMTP is enabled only via SPRING_MAIL_HOST/PORT/USERNAME/PASSWORD env vars; without them mails are only logged.
     from: ${SPORTHUB_MAIL_FROM:no-reply@vesanre.local}
@@ -49,5 +49,11 @@ app:
       enabled: ${SPORTHUB_PAYMENT_FAKE_ENABLED:false}
       secret: ${SPORTHUB_PAYMENT_FAKE_SECRET:}
       base-url: ${SPORTHUB_PAYMENT_FAKE_BASE_URL:http://localhost:8080}
+    sepay:
+      # true chỉ khi demo chuyển khoản thật; cần tunnel HTTPS công khai.
+      enabled: ${SPORTHUB_PAYMENT_SEPAY_ENABLED:false}
+      secret: ${SPORTHUB_PAYMENT_SEPAY_SECRET:}
+      bank: ${SPORTHUB_PAYMENT_SEPAY_BANK:TPB}
+      account: ${SPORTHUB_PAYMENT_SEPAY_ACCOUNT:}
   jobs:
     top-up-expiry-delay-ms: 60000

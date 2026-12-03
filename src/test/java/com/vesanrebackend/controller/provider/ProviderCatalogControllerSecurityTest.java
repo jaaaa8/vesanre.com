@@ -17,6 +17,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
+import com.vesanrebackend.security.RevokedTokens;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
@@ -40,6 +41,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "app.cors.allowed-origin=http://localhost:5173"})
 @Import({SecurityConfig.class, CorsConfig.class})
 class ProviderCatalogControllerSecurityTest {
+    @MockitoBean
+    private RevokedTokens revokedTokens;
+
     private static final String ID = UUID.randomUUID().toString();
     private static final String[] GETS = {"/api/provider/shop", "/api/provider/venues",
             "/api/provider/venues/" + ID, "/api/provider/venues/" + ID + "/setup"};
