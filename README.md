@@ -51,7 +51,7 @@ Muốn có sẵn tài khoản thử, chạy với profile `testdata` (`--spring.
 Khách quét VietQR bằng app ngân hàng, chuyển tiền thật; SePay gọi webhook và coin tự cộng vào ví.
 
 1. Đăng ký SePay, liên kết TPBank cá nhân. Ở "Cấu trúc mã thanh toán": tiền tố `VSR`, hậu tố 8 ký tự chữ+số.
-2. Cài ngrok, lấy tên miền tĩnh miễn phí; chạy `ngrok http --url=<domain> 8080`.
+2. Cài ngrok, lấy tên miền tĩnh miễn phí; chạy `ngrok http --url=<domain> 8080` (báo `unknown flag: --url` thì chạy `ngrok update` trước).
 3. Tạo webhook SePay: URL `https://<domain>/api/payment/webhooks/SEPAY`, xác thực HMAC-SHA256, bật "Tự động gửi lại khi server trả lỗi"; copy secret.
 4. Trong `.env`:
    ```
