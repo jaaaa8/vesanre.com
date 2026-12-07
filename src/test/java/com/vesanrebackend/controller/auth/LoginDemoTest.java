@@ -49,7 +49,7 @@ class LoginDemoTest extends AdminApiTestSupport {
     // TC-BE-LOGIN-01: đúng email và mật khẩu thì nhận token Bearer.
     @Test
     void dangNhapDungNhanToken() {
-        ResponseEntity<Map> res = dangNhap(email, MAT_KHAU);
+        ResponseEntity<Map> res = dangNhap(email, MAT_KHAU_SAI);
         assertThat(res.getStatusCode().value()).isEqualTo(STATUS_DANG_NHAP_DUNG);
         assertThat((String) res.getBody().get("accessToken")).isNotBlank();
         assertThat(res.getBody().get("tokenType")).isEqualTo(TOKEN_TYPE);
